@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ariyan Bhakat | Portfolio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+        
+        /* Custom CSS for a clean, modern look */
+        .skill-icon {
+            font-size: 2rem;
+            color: #1a202c; /* Tailwind gray-900 */
+        }
+        .dark .skill-icon {
+            color: #f3f4f6; /* Tailwind gray-100 */
+        }
+        .animate-bounce-y {
+            animation: bounceY 2s infinite;
+        }
+        @keyframes bounceY {
+            0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+            50% { transform: translateY(0); animation-timing-function: cubic-bezier(0,0,0.2,1); }
+        }
+        /* Style for the hamburger menu lines */
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: white;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger.is-active .line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .hamburger.is-active .line:nth-child(2) { opacity: 0; }
+        .hamburger.is-active .line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* Styles for dark mode */
+        .dark {
+            background-color: #1a202c; /* Tailwind gray-900 */
+            color: #e2e8f0; /* Tailwind gray-200 */
+        }
+        .dark .bg-gray-100 { background-color: #1f2937; } /* Tailwind gray-800 */
+        .dark .text-gray-800 { color: #e2e8f0; }
+        .dark .bg-blue-50 { background-color: #374151; } /* Tailwind gray-700 */
+        .dark .text-blue-600 { color: #93c5fd; } /* Tailwind blue-300 */
+        .dark .bg-white { background-color: #2d3748; } /* Tailwind gray-800 */
+        .dark .text-gray-900 { color: #f3f4f6; } /* Tailwind gray-100 */
+        .dark .text-gray-600 { color: #d1d5db; } /* Tailwind gray-300 */
+        .dark .bg-gradient-to-r.from-blue-600.to-blue-800 {
+            background-image: linear-gradient(to right, #1d4ed8, #1e40af); /* Darker blue gradient */
+        }
+        .dark .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5), 0 2px 4px -1px rgba(0,0,0,0.25); }
+        .dark .hover\:shadow-xl:hover { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5), 0 10px 10px -5px rgba(0,0,0,0.1); }
+        .dark .bg-blue-600 { background-color: #2563eb; } /* Tailwind blue-600 */
+
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 transition-colors duration-500">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-blue-600 bg-opacity-90 backdrop-filter backdrop-blur-md shadow-lg transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-white">Ariyan bhakat</a>
+            <div class="hidden md:flex space-x-6 text-white font-semibold">
+                <a href="#about" class="hover:text-yellow-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-yellow-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-yellow-400 transition-colors">Projects</a>
+                <a href="#experience" class="hover:text-yellow-400 transition-colors">Experience</a>
+                <a href="#contact" class="hover:text-yellow-400 transition-colors">Contact</a>
+            </div>
+            <!-- Light/Dark Mode Toggle -->
+            <button id="theme-toggle" class="p-2 rounded-full text-white hover:bg-white hover:text-blue-600 focus:outline-none transition-colors duration-300">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <!-- Mobile Menu Button -->
+            <button id="hamburger" class="md:hidden text-white focus:outline-none">
+                <span class="block w-6 h-1 bg-white mb-1.5 transition-all duration-300"></span>
+                <span class="block w-6 h-1 bg-white mb-1.5 transition-all duration-300"></span>
+                <span class="block w-6 h-1 bg-white transition-all duration-300"></span>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-600">
+            <a href="#about" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors">About</a>
+            <a href="#skills" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors">Skills</a>
+            <a href="#projects" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors">Projects</a>
+            <a href="#experience" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors">Experience</a>
+            <a href="#contact" class="block py-2 px-4 text-white hover:bg-blue-700 transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-800 text-white text-center py-20 transition-all duration-500" data-aos="fade-down">
+        <div class="flex flex-col items-center">
+            <img 
+                src="assets\ariyan pic.png" 
+                alt="Ariyan Bhakat" 
+                class="w-36 h-36 rounded-full border-4 border-white shadow-lg mb-6" 
+                data-aos="zoom-in"
+                onerror="this.src='https://placehold.co/144x144';"
+            >
+            <h1 class="text-3xl md:text-4xl font-bold" data-aos="fade-up">👋 Hi, I’m <span class="text-yellow-400">Ariyan Bhakat</span></h1>
+            <p class="mt-2 text-lg md:text-xl" data-aos="fade-up" data-aos-delay="200">B.Tech ECE Student | Web Developer | Data Enthusiast</p>
+            <a href="#contact" class="mt-4 bg-yellow-400 text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition" data-aos="fade-up" data-aos-delay="400">Hire Me</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4">
+
+        <!-- About Section -->
+        <section id="about" class="py-16" data-aos="fade-right">
+            <h2 class="text-3xl font-bold text-blue-600 text-center mb-8">About Me</h2>
+            <p class="text-center text-lg leading-relaxed max-w-2xl mx-auto">
+                Enthusiastic and motivated B.Tech student in Electronics and Communication Engineering at RCCIIT,
+                specializing in Full Stack Web Development and Data Analytics. Skilled in React.js, Python, SQL, and Power BI.
+                Experienced in building dashboards, dynamic websites, and collaborative projects.
+            </p>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 bg-blue-50 rounded-lg shadow-inner" data-aos="fade-left">
+            <h2 class="text-3xl font-bold text-blue-600 text-center mb-10">Technical Skills</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 px-4">
+                <div class="flex flex-col items-center justify-center p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-105" data-aos="zoom-in">
+                    <i class="fa-brands fa-python skill-icon mb-2"></i>
+                    <span class="font-semibold text-sm">Python</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-105" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fa-brands fa-js-square skill-icon mb-2"></i>
+                    <span class="font-semibold text-sm">JavaScript</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-105" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fa-brands fa-react skill-icon mb-2"></i>
+                    <span class="font-semibold text-sm">React.js</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-105" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fa-solid fa-code skill-icon mb-2"></i>
+                    <span class="font-semibold text-sm">Tailwind CSS</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-105" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fa-solid fa-database skill-icon mb-2"></i>
+                    <span class="font-semibold text-sm">SQL & MySQL</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-105" data-aos="zoom-in" data-aos-delay="500">
+                    <i class="fa-solid fa-chart-line skill-icon mb-2"></i>
+                    <span class="font-semibold text-sm">Power BI</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-16" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-blue-600 text-center mb-10">Projects</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300" data-aos="flip-left">
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">EVSCOPE – EV Analytics Dashboard</h3>
+                    <p class="mb-3 text-gray-600">Built a real-time dashboard using Python, Pandas, and Power BI to analyze electric vehicle data.</p>
+                    <a href="https://analytics-dashboard-assessment-gray.vercel.app" target="_blank" class="text-blue-600 font-semibold hover:underline">View Project <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i></a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300" data-aos="flip-left" data-aos-delay="200">
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Srijoni Healing Home Website</h3>
+                    <p class="mb-3 text-gray-600">Contributed to a live wellness website using HTML, CSS, and Tailwind CSS, focusing on UI/UX improvements.</p>
+                    <a href="https://www.srijonihealing.com\" target="_blank" class="text-blue-600 font-semibold hover:underline">Visit Website <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i></a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300" data-aos="flip-left" data-aos-delay="400">
+                    <h3 class="font-bold text-xl text-gray-900 mb-2">Helmet Detection using YOLOv8</h3>
+                    <p class="mb-3 text-gray-600">Implemented a real-time helmet detection model trained on custom datasets for computer vision applications.</p>
+                    <span class="text-gray-400 font-semibold">Codebase (Private)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-16 bg-blue-50 rounded-lg shadow-inner" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-blue-600 text-center mb-10">Experience</h2>
+            <div class="grid md:grid-cols-2 gap-8 px-4">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300" data-aos="fade-right">
+                    <h3 class="font-bold text-xl text-gray-900">Web Development Intern</h3>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Allotrope (INDIA) Pvt. Ltd.</strong><br> Jul 2025 – Present | Hybrid, Kolkata</p>
+                    <p class="mt-2 text-gray-700">Worked on building responsive websites with React.js & Tailwind CSS, debugging, and UI refinement.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300" data-aos="fade-left" data-aos-delay="200">
+                    <h3 class="font-bold text-xl text-gray-900">Leadership & Volunteering</h3>
+                    <p class="text-sm text-gray-600 mb-2"><strong>RCC Institute of Information Technology</strong></p>
+                    <p class="mt-2 text-gray-700"><span class="font-semibold">Editor-in-Chief</span> – Journalism Club (2024 – 2025)<br>
+                    <span class="font-semibold">Graphic Designer</span> – Art & Cultural Club (2024 – 2025)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-blue-600 text-center mb-10">Contact Me</h2>
+            <form id="contactForm" class="max-w-lg mx-auto space-y-4 bg-white p-6 rounded-lg shadow-md" data-aos="zoom-in">
+                <input type="text" id="name" placeholder="Your Name" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <input type="email" id="email" placeholder="Your Email" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                <textarea id="message" placeholder="Your Message" required rows="4" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"></textarea>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">Send</button>
+            </form>
+            <p id="formResponse" class="text-center mt-4 text-green-600"></p>
+
+            <div class="text-center mt-8 space-y-2" data-aos="fade-up" data-aos-delay="200">
+                <p>
+                    <i class="fa-solid fa-envelope text-blue-600"></i>
+                    <span id="email-address" class="ml-2">bhakatariyan@gmail.com</span>
+                    <button class="copy-btn text-gray-500 hover:text-blue-600 transition ml-2 focus:outline-none" data-target="email-address">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                    <span class="copy-msg text-xs ml-2 opacity-0 transition-opacity duration-300">Copied!</span>
+                </p>
+                <p>
+                    <i class="fa-solid fa-phone text-blue-600"></i>
+                    <span id="phone-number" class="ml-2">+91 9547376329</span>
+                    <button class="copy-btn text-gray-500 hover:text-blue-600 transition ml-2 focus:outline-none" data-target="phone-number">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                    <span class="copy-msg text-xs ml-2 opacity-0 transition-opacity duration-300">Copied!</span>
+                </p>
+                <p><i class="fa-brands fa-linkedin text-blue-600"></i> <a href="https://www.linkedin.com/in/ariyanbhakat06" target="_blank" class="hover:underline">LinkedIn Profile</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white text-center py-6 mt-12 transition-colors duration-500">
+        <div class="flex justify-center space-x-4 mb-3">
+            <a href="https://www.linkedin.com/in/ariyanbhakat06" target="_blank" class="hover:text-blue-400 transition-colors">
+                <i class="fa-brands fa-linkedin text-2xl"></i>
+            </a>
+            <a href="https://github.com/your-github" target="_blank" class="hover:text-blue-400 transition-colors">
+                <i class="fa-brands fa-github text-2xl"></i>
+            </a>
+            <a href="mailto:bhakatariyan@gmail.com" class="hover:text-blue-400 transition-colors">
+                <i class="fa-solid fa-envelope text-2xl"></i>
+            </a>
+        </div>
+        <p class="text-sm">&copy; 2025 Ariyan Bhakat. All rights reserved.</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 p-3 bg-blue-600 text-white rounded-full shadow-lg transition-all duration-300 opacity-0 transform translate-y-4 hover:bg-blue-700 focus:outline-none" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- AOS Script -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+
+    <!-- Custom JS for Form Handling, Mobile Menu, Theme Toggle, Copy, and Back to Top -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactForm = document.getElementById('contactForm');
+            const formResponse = document.getElementById('formResponse');
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const themeToggle = document.getElementById('theme-toggle');
+            const backToTopBtn = document.getElementById('back-to-top');
+            const copyButtons = document.querySelectorAll('.copy-btn');
+
+            // Form submission logic
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); 
+                formResponse.textContent = 'Thank you! Your message has been sent.';
+                formResponse.classList.remove('text-red-500');
+                formResponse.classList.add('text-green-600');
+                contactForm.reset();
+                setTimeout(() => {
+                    formResponse.textContent = '';
+                }, 5000); 
+            });
+
+            // Mobile menu toggle
+            hamburger.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                hamburger.classList.toggle('is-active');
+            });
+            // Hide mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    hamburger.classList.remove('is-active');
+                });
+            });
+
+            // Theme toggle logic
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                if (isDark) {
+                    themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+                } else {
+                    themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+                }
+            });
+
+            // Copy to clipboard logic
+            copyButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const targetId = btn.getAttribute('data-target');
+                    const targetElement = document.getElementById(targetId);
+                    const textToCopy = targetElement.textContent;
+
+                    navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+                        const messageSpan = btn.nextElementSibling;
+                        messageSpan.classList.remove('opacity-0');
+                        messageSpan.classList.add('opacity-100');
+                        setTimeout(() => {
+                            messageSpan.classList.remove('opacity-100');
+                            messageSpan.classList.add('opacity-0');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+                });
+            });
+
+            // Back to top button logic
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+                    backToTopBtn.classList.remove('opacity-0', 'translate-y-4');
+                } else {
+                    backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+                    backToTopBtn.classList.add('opacity-0', 'translate-y-4');
+                }
+            });
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
